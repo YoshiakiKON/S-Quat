@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LA-ICP-MS Commons | 解析アプリをつなぐ共同プロジェクト</title>
+  <meta name="description" content="LA-ICP-MS 解析アプリを独立して開発し、Golden File で計算結果を照合。共通の中間ファイルで解析の続きを別のアプリに引き継ぐプロジェクトです。">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 40 40">
+      <path d="M3 30V21M11 30V13M19 30V4M27 30V17M35 30V24" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      <path d="M3 37H35" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.57.1.78-.25.78-.55v-2.12c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.06 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.64 1.6.24 2.77.12 3.06a4.5 4.5 0 0 1 1.19 3.1c0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.12c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/>
+    </symbol>
+  </svg>
+  <header id="top">
+    <div class="wrap bar">
+      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>LA-ICP-MS <span>Commons</span></a>
+      <nav aria-label="メイン">
+        <a href="#approach">仕組み</a>
+        <a href="#demo">検証デモ</a>
+        <a href="#join">参加方法</a>
+        <a class="repo" href="https://github.com/YoshiakiKON/la-icp-ms-commons"><svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg class="out" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap split">
+        <div>
+          <p class="badge">参加者募集中</p>
+          <h1>アプリは別々に。<br><span>結果は比べられる。</span></h1>
+          <p class="intro">LA-ICP-MS の解析アプリを、それぞれが好きな言語で開発するプロジェクトです。共通のデータで計算結果を確かめ、途中の結果を別のアプリに引き継げます。</p>
+          <div class="actions">
+            <a class="button" href="#demo">検証デモを試す<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="button secondary" href="#join">参加方法を見る</a>
+          </div>
+        </div>
+        <figure>
+          <figcaption>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 13h5l3-9 5 16 3-10 2 3h4"/></svg>
+            時間分解シグナル
+            <small>合成データ</small>
+          </figcaption>
+          <div class="axis"><span>信号強度 (kcps)</span><span>時間 (s)</span></div>
+          <svg id="plot" viewBox="0 0 520 242" role="img" aria-label="29Si、43Ca、88Sr の合成信号。10 秒から立ち上がり、46 秒から減衰します。"></svg>
+          <div id="readout"></div>
+          <label class="sr-only" for="time">表示する時刻（0.2 秒刻み）</label>
+          <input type="range" id="time" min="0" max="60" step="0.2" value="28">
+          <noscript>波形と検証デモの表示には JavaScript を有効にしてください。</noscript>
+        </figure>
+      </div>
+    </div>
+
+    <section class="wrap" id="approach">
+      <p class="label" lang="en">How it works</p>
+      <h2>アプリをつなぐ、2つの仕組み</h2>
+      <div class="cards">
+        <article>
+          <svg class="illustration" viewBox="0 0 130 110" aria-hidden="true">
+            <rect x="9" y="11" width="70" height="82" rx="9" fill="#cef2eb" transform="rotate(-10 44 52)"/>
+            <rect x="32" y="10" width="70" height="87" rx="8" fill="white"/>
+            <path d="M44 31h32M44 41h21M44 75h37M44 66l9-8 9 4 9-12 15 7"/>
+            <circle cx="98" cy="82" r="21" fill="currentColor"/>
+            <path d="m89 82 6 6 12-13" stroke="white" stroke-width="4"/>
+          </svg>
+          <p class="tag" lang="en">01 &nbsp; Golden File</p>
+          <h3>計算結果を照合する</h3>
+          <p>同じ測定データと解析条件で計算し、基準となる結果（Golden File）と比べます。処理の段階ごとに比べれば、どこで差が生じたかを追えます。</p>
+        </article>
+        <article>
+          <svg class="illustration" viewBox="0 0 130 110" aria-hidden="true">
+            <rect x="5" y="13" width="71" height="57" rx="7" fill="#dbe7ff"/>
+            <path d="M5 28h71M14 21h1m6 0h1M16 56l10-14 8 9 11-12"/>
+            <rect x="54" y="41" width="71" height="57" rx="7" fill="white"/>
+            <path d="M54 56h71M63 49h1m6 0h1M68 69h43M68 78h43M68 87h43M80 69v18"/>
+            <path d="M88 15q20 0 20 15l-7-6m7 6 6-8M43 97q-21 0-21-15l-6 8m6-8 7 6" stroke-width="3"/>
+          </svg>
+          <p class="tag" lang="en">02 &nbsp; Data Exchange</p>
+          <h3>途中の結果を引き継ぐ</h3>
+          <p>列名・単位・測定 ID をそろえた中間ファイルで、アプリ同士をつなぎます。たとえば、信号のブランク補正はアプリ A で、内標準による規格化はアプリ B で。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="demo">
+      <div class="wrap split">
+        <div>
+          <p class="label" lang="en">Verification demo</p>
+          <h2>自分の計算と比べてみる</h2>
+          <p>最初の共通例は、合成信号のブランク補正です。入力 CSV の同位体ごとに、<strong>信号区間の平均からブランク区間の平均を引きます。</strong></p>
+          <p>信号区間は 15 秒以上 45 秒未満、ブランク区間は 0 秒以上 10 秒未満。外れ値は除かず、丸めずに比較します。</p>
+          <div class="actions downloads">
+            <a id="raw" download="tra-001.csv"><svg aria-hidden="true"><use href="#download"/></svg>入力 CSV</a>
+            <a id="golden" download="tra-001-golden.csv"><svg aria-hidden="true"><use href="#download"/></svg>Golden File</a>
+          </div>
+          <details>
+            <summary>中間 CSV の仕様案を見る</summary>
+            <p>UTF-8、カンマ区切り、引用符なし。先頭行は次のとおりです。</p>
+            <code>run_id,isotope,net_cps</code>
+            <p>測定 ID は TRA-001、同位体は 29Si・43Ca・88Sr を各 1 行、順不同で記録。補正後の強度は cps 単位の数値です。Golden File が読み込み例にもなります。</p>
+          </details>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><b>TRA-001</b>ブランク補正後の信号強度</div>
+          <table>
+            <thead><tr><th>同位体</th><th>基準 (cps)</th><th>比較値 (cps)</th><th>判定</th></tr></thead>
+            <tbody id="results"></tbody>
+          </table>
+          <p id="status" role="status"></p>
+          <div class="actions">
+            <button id="example" class="button secondary" type="button">差のある例を見る</button>
+            <button id="choose" class="button" type="button">自分の CSV を照合</button>
+            <input hidden id="file" type="file" accept=".csv,text/csv">
+          </div>
+          <p class="note">絶対差が 0.001 cps 以下なら一致とします。この例での一致は測定の正確さを保証するものではありません。ファイルはブラウザ内で処理し、外部には送信しません。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="join">
+      <p class="label" lang="en">Get involved</p>
+      <h2>ひとつの処理から、参加できます。</h2>
+      <p>解析アプリ全体を作る必要はありません。照合結果の報告、ファイル形式の提案、<br>解析現場で困っていることも歓迎します。まずは GitHub Issues でお知らせください。</p>
+      <a class="button" href="https://github.com/YoshiakiKON/la-icp-ms-commons/issues/new?title=%E5%8F%82%E5%8A%A0%E5%B8%8C%E6%9C%9B&amp;body=%E8%88%88%E5%91%B3%E3%81%AE%E3%81%82%E3%82%8B%E5%87%A6%E7%90%86%EF%BC%9A%0A%0A%E8%A9%A6%E3%81%97%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A%0A"><svg aria-hidden="true"><use href="#github"/></svg>GitHub で参加を表明する<svg class="out" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <p class="note">Issue は一般公開されます。未公開の測定データや個人情報は記載しないでください。</p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>LA-ICP-MS <span>Commons</span></a>
+      <a href="#top">ページ上部へ ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

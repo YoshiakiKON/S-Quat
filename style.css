@@ -141,7 +141,41 @@ td.different, #status.different { color: #c1251b; }
 .panel .actions { margin-top: 20px; }
 .panel .button { font-size: 14px; padding: 12px 16px; }
 .note { font-size: 13px; margin-top: 20px; line-height: 1.7; }
-#join .button { margin: 30px auto 0; }
+#join .actions { justify-content: center; }
+.text-link {
+  display: inline-block;
+  color: var(--accent);
+  font-weight: bold;
+  font-size: 15px;
+  line-height: 1.7;
+  text-decoration: underline 2px var(--cyan);
+  text-underline-offset: 5px;
+}
+.text-link:hover { color: var(--ink); }
+p + .text-link { margin-top: 14px; }
+.directory .label::after { display: none; }
+.directory h1 { font-size: clamp(30px, 4vw, 46px); margin: 10px 0; letter-spacing: -.04em; }
+#programs { background: var(--tint); }
+.program {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 28px;
+  border-left: 5px solid var(--cyan);
+  margin-top: 32px;
+}
+.program h2 { font-size: clamp(21px, 2.4vw, 28px); margin: 8px 0; }
+.program .note { margin-top: 10px; }
+.program .actions { flex-direction: column; margin: 0; }
+#golden .cards { margin-top: 0; align-items: center; }
+#golden .actions span { font: 14px var(--mono); }
+#golden details { margin-top: 28px; overflow-wrap: anywhere; }
+.spectrum { display: block; width: 100%; height: auto; margin-top: 12px; }
+.spectrum + .axis { margin-top: 5px; }
+#submit { background: var(--tint); }
+#submit ul { padding-left: 1.3em; line-height: 1.9; color: #36516d; }
+#submit li + li { margin-top: 8px; }
+#submit h3 { margin-top: 0; }
 footer { background: var(--ink); color: white; }
 footer .brand { font-size: 21px; }
 footer a:hover { color: var(--cyan); }
@@ -166,6 +200,9 @@ footer a:hover { color: var(--cyan); }
   .actions { gap: 10px; }
   .button { padding: 13px 12px; gap: 6px; }
   .cards, #demo .cards { grid-template-columns: 1fr; gap: 28px; }
+  .program { grid-template-columns: 1fr; gap: 20px; }
+  .program .actions { flex-direction: row; }
+  #submit ul, .text-link { font-size: 14px; }
   .illustration { max-width: 110px; }
   section .wrap { width: min(88%, 630px); }
   section br { display: none; }

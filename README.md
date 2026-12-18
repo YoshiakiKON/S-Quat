@@ -4,7 +4,7 @@
 
 LA-ICP-MS（laser ablation inductively coupled plasma mass spectrometry）の定量解析・データ処理に取り組む開発者のための、独立実装と共通検証のプロジェクトです。解析条件、共通の基準結果（Golden File）、途中データの交換仕様を公開します。
 
-[プロジェクトサイト](https://yoshiakikon.github.io/S-Quat/) · [計算結果の照合](https://yoshiakikon.github.io/S-Quat/#demo) · [参加・提案・照合結果の報告](https://github.com/YoshiakiKON/S-Quat/issues)
+[プロジェクトサイト](https://yoshiakikon.github.io/S-Quat/) · [プログラム一覧](https://yoshiakikon.github.io/S-Quat/programs.html) · [Golden TRA](https://yoshiakikon.github.io/S-Quat/programs.html#golden) · [計算結果の照合](https://yoshiakikon.github.io/S-Quat/#demo) · [参加・提案・照合結果の報告](https://github.com/YoshiakiKON/S-Quat/issues)
 
 ![S-Quat Project — Smart Quantification Tool](title.webp)
 
@@ -12,7 +12,13 @@ LA-ICP-MS（laser ablation inductively coupled plasma mass spectrometry）の定
 
 S-Quat（スクワット）は、各自が独立して LA-ICP-MS 定量解析ソフトを開発する、ゆるやかな共同プロジェクトです。実装言語、画面、配布方法はそれぞれの開発者が選べます。ここで共有するのは、計算結果を比較するための**入力・条件・基準値・許容差**と、解析の途中で別のソフトに引き継ぐための**ファイル仕様**です。
 
-## 最初の共通例：TRA-001（仕様案 1）
+## Golden TRA v1：合成スペクトル 50 件
+
+[ZIP をダウンロード](https://yoshiakikon.github.io/S-Quat/golden-tra-v1.zip) · [読み方・チェックサム](https://yoshiakikon.github.io/S-Quat/programs.html#golden)
+
+共通入力として使う合成データ（`synth_realistic`）です。NIST610・NIST612・BCR2G を検量線用、BIR1G・BHVO2G を未知試料として各 10 回、Si を内標準とする設定例です。各 CSV は冒頭 3 行が測定情報、4 行目が列名、続く 86 行が時間（秒）と 59 チャンネルのカウント数（スイープごと、cps ではありません）です。ノイズを含むため、定量結果は平均と不確かさを考慮して比較します。ZIP に正解濃度表は含みません。下の TRA-001 とは形式も用途も異なります。
+
+## ブラウザで試す：TRA-001（仕様案 1）
 
 1. サイトの「入力 CSV」を保存します。実測値ではなく、0〜60 秒の合成信号です。`run_id,time_s,29Si_cps,43Ca_cps,88Sr_cps` の順で、時刻は秒、信号強度は cps です。グラフのみ kcps 表示です。
 2. 各同位体で `15 ≤ time_s < 45` の算術平均（150 点）から `0 ≤ time_s < 10` の算術平均（50 点）を引きます。外れ値棄却や途中の丸めは行いません。
@@ -29,6 +35,12 @@ TRA-001,88Sr,16861.306666666667
 UTF-8、カンマ区切り、引用符なし、改行は LF または CRLF。ヘッダーは上記の順で固定し、データ行は各同位体 1 行、順不同です。欠測・重複はこの例では受け付けません。照合はブラウザ内で完結します。これは実装間の比較であり、実測データの正確さや手法の妥当性を保証するものではありません。
 
 ## 参加方法
+
+[掲載方法](https://yoshiakikon.github.io/S-Quat/programs.html#submit) · [README のひな形](program-readme.txt) · [プログラム掲載申請](https://github.com/YoshiakiKON/S-Quat/issues/new?template=program.md)
+
+実行ファイルまたは Excel ブックに README を添えた ZIP、もしくは使い方を記載した公開 Git リポジトリの URL で申請できます。25 MB を超える ZIP は公開ダウンロード URL を記載してください。添付ファイルはアップロード時点で公開されます。配布権限、ブックの非表示シートや外部リンクも確認してください。
+
+運営が申請内容と配布先を確認し、`programs.html` の一覧に作者・版、動作環境、対応形式、検証状況、配布先と README への案内を追加します。未検証のものはその旨を記載します。掲載そのものは動作や計算結果の保証ではありません。
 
 [Issues](https://github.com/YoshiakiKON/S-Quat/issues) で、関心のある処理や試したいことを教えてください。報告にはケース ID、アプリ名とバージョン、照合した段階、差があった項目と数値を添えると再現しやすくなります。未公開の測定データや個人情報は投稿しないでください。
 

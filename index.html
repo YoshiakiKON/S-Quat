@@ -20,7 +20,7 @@
   <meta name="twitter:description" content="独立した LA-ICP-MS 解析ソフトを、共通の Golden File で検証するプロジェクト。">
   <meta name="twitter:image" content="https://yoshiakikon.github.io/S-Quat/share.png?v=3">
   <link rel="icon" href="squat.svg?v=3" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script defer src="demo.js?v=3"></script>
   <script type="application/ld+json">
   {
@@ -55,7 +55,9 @@
     <div class="wrap bar">
       <a class="brand" href="#top"><svg aria-hidden="true"><use href="#signal"/></svg>S-Quat Project</a>
       <nav aria-label="メイン">
-        <a href="#approach">プロジェクトについて</a>
+        <a href="#approach">概要</a>
+        <a href="programs.html">プログラム一覧</a>
+        <a href="programs.html#golden">Golden TRA</a>
         <a href="#demo">計算結果の照合</a>
         <a href="#join">参加方法</a>
         <a class="repo" href="https://github.com/YoshiakiKON/S-Quat"><svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg class="out" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -69,7 +71,7 @@
       <h1><span class="sr-only">S-Quat Project: Smart Quantification Tool for LA-ICP-MS</span><img src="title.webp" width="1152" height="516" fetchpriority="high" alt=""></h1>
       <div class="actions">
         <a class="button" href="#demo"><svg aria-hidden="true"><use href="#signal"/></svg>照合を試す</a>
-        <a class="button secondary" href="#join">参加方法を見る<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="button secondary" href="programs.html">プログラム一覧<svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>
 
@@ -90,6 +92,7 @@
           <p class="tag" lang="en">01 &nbsp; Golden File</p>
           <h3>計算結果を照合する</h3>
           <p>入力データ、解析条件、基準値（Golden File）、許容差をセットで共有します。違いがあれば、どの処理で差が出たかを一緒に追います。</p>
+          <a class="text-link" href="programs.html#golden">Golden TRA の合成 CSV 50 件を入手 →</a>
         </article>
         <article>
           <svg class="illustration" viewBox="0 0 130 110" aria-hidden="true">
@@ -161,7 +164,10 @@
       <p class="label" lang="en">Join S-Quat</p>
       <h2>まずは、ひとつの処理から。</h2>
       <p class="wrap">手元のコードで計算してみる。別のソフトの出力を読んでみる。新しい検証例を提案する。<br>どれも立派な参加です。試したことや気づいたことを GitHub Issues にお寄せください。</p>
-      <a class="button" href="https://github.com/YoshiakiKON/S-Quat/issues/new?title=参加希望&amp;body=興味のある処理：%0A%0A試したいこと・試したこと：%0A"><svg aria-hidden="true"><use href="#github"/></svg>GitHub で参加する<svg class="out" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <div class="wrap actions">
+        <a class="button" href="programs.html#submit">自分のプログラムを掲載する<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="button secondary" href="https://github.com/YoshiakiKON/S-Quat/issues/new?title=参加希望&amp;body=興味のある処理：%0A%0A試したいこと・試したこと：%0A"><svg aria-hidden="true"><use href="#github"/></svg>GitHub で参加する<svg class="out" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
       <p class="wrap note">Issue は一般公開されます。未公開の測定データや個人情報は記載しないでください。</p>
     </section>
   </main>

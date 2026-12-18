@@ -1,6 +1,6 @@
 "use strict";
 
-const colors = { "29Si": "#53ead1", "43Ca": "#ffb65c", "88Sr": "#a6a1ff" };
+const colors = { "29Si": "#01cdfc", "43Ca": "#81f1cc", "88Sr": "#c1b8ff" };
 const isotopes = Object.keys(colors);
 const header = "run_id,isotope,net_cps";
 const time = document.querySelector("#time");
@@ -48,7 +48,7 @@ function drawPlot() {
   for (let i = 0; i <= 6; i++) {
     const px = x(i * 50);
     const py = y(i * 20000);
-    grid += `<path d="M42 ${py}H504 M${px} 10V210" stroke="#284358" stroke-width="1"/>
+    grid += `<path d="M42 ${py}H504 M${px} 10V210" stroke="#214367" stroke-width="1"/>
       <text x="32" y="${py + 5}" text-anchor="end">${i * 20}</text>
       <text x="${px}" y="234" text-anchor="middle">${i * 10}</text>`;
   }

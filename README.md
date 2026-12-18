@@ -4,7 +4,7 @@
 
 [プロジェクトサイト](https://yoshiakikon.github.io/S-Quat/) · [計算結果の照合](https://yoshiakikon.github.io/S-Quat/#demo) · [参加・提案・照合結果の報告](https://github.com/YoshiakiKON/S-Quat/issues)
 
-![S-Quat Project のマスコット](share.png)
+![S-Quat Project — Smart Quantification Tool](title.webp)
 
 ## 開発は、自由に。検証は、みんなで。
 

@@ -2,6 +2,8 @@
 
 **S-Quat: Smart Quantification Tool for LA-ICP-MS**
 
+LA-ICP-MS（laser ablation inductively coupled plasma mass spectrometry）の定量解析・データ処理に取り組む開発者のための、独立実装と共通検証のプロジェクトです。解析条件、共通の基準結果（Golden File）、途中データの交換仕様を公開します。
+
 [プロジェクトサイト](https://yoshiakikon.github.io/S-Quat/) · [計算結果の照合](https://yoshiakikon.github.io/S-Quat/#demo) · [参加・提案・照合結果の報告](https://github.com/YoshiakiKON/S-Quat/issues)
 
 ![S-Quat Project — Smart Quantification Tool](title.webp)

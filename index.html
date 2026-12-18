@@ -3,19 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>S-Quat Project | Smart Quantification Tool for LA-ICP-MS</title>
-  <meta name="description" content="開発は、自由に。検証は、みんなで。S-Quat（スクワット）は独自の LA-ICP-MS 定量解析ソフトを、共通の検証データと中間ファイルでつなぐプロジェクトです。">
+  <title>S-Quat Project | LA-ICP-MS 定量解析ソフトの検証</title>
+  <meta name="description" content="S-Quat（スクワット）は、LA-ICP-MSの定量解析ソフトを独立して開発し、Golden Fileで計算結果を照合する共同プロジェクト。共通の検証データと中間ファイル仕様を公開しています。">
+  <meta name="author" content="S-Quat Project">
   <meta name="theme-color" content="#011b3b">
+  <link rel="canonical" href="https://yoshiakikon.github.io/S-Quat/">
+  <link rel="sitemap" type="application/xml" href="https://yoshiakikon.github.io/S-Quat/sitemap.xml">
   <meta property="og:title" content="S-Quat Project">
-  <meta property="og:description" content="開発は、自由に。検証は、みんなで。Smart Quantification Tool for LA-ICP-MS">
+  <meta property="og:description" content="LA-ICP-MS 定量解析ソフトは独立して開発。共通の Golden File で計算結果を照合するオープンな共同プロジェクト。">
   <meta property="og:url" content="https://yoshiakikon.github.io/S-Quat/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://yoshiakikon.github.io/S-Quat/share.png?v=2">
+  <meta property="og:image" content="https://yoshiakikon.github.io/S-Quat/share.png?v=3">
   <meta property="og:image:alt" content="S-Quat Project — Smart Quantification Tool。水色の信号波形とバーベルを担いだマスコット">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="squat.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="demo.js?v=2"></script>
+  <meta name="twitter:title" content="S-Quat Project | LA-ICP-MS Quantification">
+  <meta name="twitter:description" content="独立した LA-ICP-MS 解析ソフトを、共通の Golden File で検証するプロジェクト。">
+  <meta name="twitter:image" content="https://yoshiakikon.github.io/S-Quat/share.png?v=3">
+  <link rel="icon" href="squat.svg?v=3" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="demo.js?v=3"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "S-Quat Project",
+    "alternateName": ["S-Quat", "Smart Quantification Tool for LA-ICP-MS"],
+    "url": "https://yoshiakikon.github.io/S-Quat/",
+    "description": "An open collaboration for independent LA-ICP-MS quantification software, shared Golden File verification, and interoperable data exchange.",
+    "inLanguage": ["ja", "en"],
+    "publisher": {
+      "@type": "Organization",
+      "name": "S-Quat Project",
+      "url": "https://yoshiakikon.github.io/S-Quat/",
+      "sameAs": "https://github.com/YoshiakiKON/S-Quat"
+    }
+  }
+  </script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -43,7 +66,7 @@
   <main>
     <div class="hero">
       <p class="kicker">LA-ICP-MS 定量解析プロジェクト</p>
-      <h1><img src="title.webp" width="1152" height="516" fetchpriority="high" alt="S-Quat Project — Smart Quantification Tool for LA-ICP-MS"></h1>
+      <h1><span class="sr-only">S-Quat Project: Smart Quantification Tool for LA-ICP-MS</span><img src="title.webp" width="1152" height="516" fetchpriority="high" alt=""></h1>
       <div class="actions">
         <a class="button" href="#demo"><svg aria-hidden="true"><use href="#signal"/></svg>照合を試す</a>
         <a class="button secondary" href="#join">参加方法を見る<svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -53,7 +76,7 @@
     <section id="approach">
       <p class="label" lang="en">About S-Quat</p>
       <h2>開発は、自由に。<span>検証は、みんなで。</span></h2>
-      <p class="wrap intro"><strong>S-Quat（スクワット）</strong>は、LA-ICP-MS の定量解析ソフトをそれぞれがつくり、<br>計算結果の一致をみんなで確かめる、ゆるやかな共同プロジェクトです。<br>言語も、画面も、開発ペースも自由。別々のソフトを、ふたつの約束でつなぎます。</p>
+      <p class="wrap intro"><strong>S-Quat（スクワット）</strong>は、LA-ICP-MS（レーザーアブレーション誘導結合プラズマ質量分析）の定量解析ソフトをそれぞれがつくり、<br>計算結果の一致をみんなで確かめる、ゆるやかな共同プロジェクトです。<br>言語も、画面も、開発ペースも自由。共通の Golden File と中間ファイル仕様で別々のソフトをつなぎます。</p>
       <div class="wrap cards">
         <article>
           <svg class="illustration" viewBox="0 0 130 110" aria-hidden="true">

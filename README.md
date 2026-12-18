@@ -36,11 +36,11 @@ UTF-8、カンマ区切り、引用符なし、改行は LF または CRLF。ヘ
 
 ## 参加方法
 
-[掲載方法](https://yoshiakikon.github.io/S-Quat/programs.html#submit) · [README のひな形](program-readme.txt) · [プログラム掲載申請](https://github.com/YoshiakiKON/S-Quat/issues/new?template=program.md)
+[掲載方法](https://yoshiakikon.github.io/S-Quat/programs.html#submit) · [README のひな形](program-readme.txt) · [非公開提出先への参加申請](https://github.com/YoshiakiKON/S-Quat/issues/new?template=submission-access.yml)
 
-実行ファイルまたは Excel ブックに README を添えた ZIP、もしくは使い方を記載した公開 Git リポジトリの URL で申請できます。25 MB を超える ZIP は公開ダウンロード URL を記載してください。添付ファイルはアップロード時点で公開されます。配布権限、ブックの非表示シートや外部リンクも確認してください。
+最初の参加申請は GitHub ユーザー名と公開表示名だけで、公開 Issue として記録します。プログラムの詳細や配布ファイルは記入・添付しないでください。運営の確認後、招待制の非公開提出リポジトリでプログラムと README、または公開 Git リポジトリの URL を受け付けます。非公開提出先の申請は運営と招待済みメンバーから閲覧できます。
 
-運営が申請内容と配布先を確認し、`programs.html` の一覧に作者・版、動作環境、対応形式、検証状況、配布先と README への案内を追加します。未検証のものはその旨を記載します。掲載そのものは動作や計算結果の保証ではありません。
+招待の承認とプログラムの公開承認は別です。運営は配布権限、ブックの非表示シート・外部リンクなどを確認し、申請者が公開に同意したものだけを確認後に `programs.html` へ手動で追加します。公開掲載は動作や計算結果の保証ではありません。
 
 [Issues](https://github.com/YoshiakiKON/S-Quat/issues) で、関心のある処理や試したいことを教えてください。報告にはケース ID、アプリ名とバージョン、照合した段階、差があった項目と数値を添えると再現しやすくなります。未公開の測定データや個人情報は投稿しないでください。
 

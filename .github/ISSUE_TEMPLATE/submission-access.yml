@@ -1,0 +1,31 @@
+name: 非公開提出先への参加申請
+description: 非公開リポジトリへの招待を申請します。プログラムの詳細やファイルは提出しません。
+title: "[非公開提出先への参加申請] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **この Issue は公開です。ここでは GitHub ユーザー名と公開表示名だけを知らせてください。**
+        プログラム名、説明、Git リンク、Excel、EXE、ZIP、未公開データは記入・添付しないでください。
+  - type: input
+    id: github_username
+    attributes:
+      label: GitHub ユーザー名
+      description: 非公開リポジトリへの招待先です。
+      placeholder: your-github-username
+    validations:
+      required: true
+  - type: input
+    id: display_name
+    attributes:
+      label: 公開してよい表示名（任意）
+      description: 掲載許可前のプログラム一覧には掲載しません。
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy_notice
+    attributes:
+      label: 公開 Issue の確認
+      options:
+        - label: この Issue は一般公開されることを理解し、ここにプログラム情報やファイルを記入・添付していません。
+          required: true

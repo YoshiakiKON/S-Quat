@@ -175,6 +175,8 @@ p + .text-link { margin-top: 14px; }
 #submit { background: var(--tint); }
 #submit ul { padding-left: 1.3em; line-height: 1.9; color: #36516d; }
 #submit li + li { margin-top: 8px; }
+.submission-steps { padding-left: 1.5em; line-height: 1.9; color: #36516d; }
+.submission-steps li + li { margin-top: 10px; }
 #submit h3 { margin-top: 0; }
 footer { background: var(--ink); color: white; }
 footer .brand { font-size: 21px; }

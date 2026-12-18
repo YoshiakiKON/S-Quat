@@ -3,17 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LA-ICP-MS Commons | 解析アプリをつなぐ共同プロジェクト</title>
-  <meta name="description" content="LA-ICP-MS 解析アプリを独立して開発し、Golden File で計算結果を照合。共通の中間ファイルで解析の続きを別のアプリに引き継ぐプロジェクトです。">
+  <title>S-Quat Project | Smart Quantification Tool for LA-ICP-MS</title>
+  <meta name="description" content="開発は、自由に。検証は、みんなで。S-Quat（スクワット）は独自の LA-ICP-MS 定量解析ソフトを、共通の検証データと中間ファイルでつなぐプロジェクトです。">
+  <meta name="theme-color" content="#ffda32">
+  <meta property="og:title" content="S-Quat Project">
+  <meta property="og:description" content="開発は、自由に。検証は、みんなで。Smart Quantification Tool for LA-ICP-MS">
+  <meta property="og:url" content="https://yoshiakikon.github.io/S-Quat/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://yoshiakikon.github.io/S-Quat/share.png">
+  <meta property="og:image:alt" content="S-Quat Project とバーベルを担いだスクワットのマスコット">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="squat.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script defer src="demo.js"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="mark" viewBox="0 0 40 40">
-      <path d="M3 30V21M11 30V13M19 30V4M27 30V17M35 30V24" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
-      <path d="M3 37H35" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <symbol id="mark" viewBox="0 0 58 40">
+      <path d="M3 20h52M6 14v12M14 9v22m30-22v22m8-17v12" stroke-width="6"/>
+      <path d="M29 1h12L29 16h9L21 39l5-16h-9Z" stroke-width="2.5" fill="#ffda32"/>
     </symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="M12 1h10L12 10h7L3 24l5-11H2Z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
     <symbol id="github" viewBox="0 0 24 24">
@@ -22,67 +32,64 @@
   </svg>
   <header id="top">
     <div class="wrap bar">
-      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>LA-ICP-MS <span>Commons</span></a>
+      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>S-Quat Project</a>
       <nav aria-label="メイン">
-        <a href="#approach">仕組み</a>
-        <a href="#demo">検証デモ</a>
+        <a href="#approach">プロジェクトについて</a>
+        <a href="#demo">計算結果の照合</a>
         <a href="#join">参加方法</a>
-        <a class="repo" href="https://github.com/YoshiakiKON/la-icp-ms-commons"><svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg class="out" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="repo" href="https://github.com/YoshiakiKON/S-Quat"><svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg class="out" aria-hidden="true"><use href="#arrow"/></svg></a>
       </nav>
     </div>
   </header>
 
   <main>
     <div class="hero">
-      <div class="wrap split">
+      <div class="wrap hero-content">
         <div>
-          <p class="badge">参加者募集中</p>
-          <h1>アプリは別々に。<br><span>結果は比べられる。</span></h1>
-          <p class="intro">LA-ICP-MS の解析アプリを、それぞれが好きな言語で開発するプロジェクトです。共通のデータで計算結果を確かめ、途中の結果を別のアプリに引き継げます。</p>
+          <p class="kicker" lang="en">Smart Quantification Tool for LA-ICP-MS</p>
+          <h1>開発は、自由に。<br><span>検証は、みんなで。</span></h1>
+          <p class="intro"><strong>S-Quat（スクワット）</strong>は、LA-ICP-MS の定量解析ソフトをそれぞれが自由につくり、計算結果の一致をみんなで確かめる、ゆるやかな共同プロジェクトです。</p>
           <div class="actions">
-            <a class="button" href="#demo">検証デモを試す<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a class="button secondary" href="#join">参加方法を見る</a>
+            <a class="button" href="#demo"><svg aria-hidden="true"><use href="#bolt"/></svg>照合を試す</a>
+            <a class="button secondary" href="#join">参加方法を見る<svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
-        <figure>
-          <figcaption>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 13h5l3-9 5 16 3-10 2 3h4"/></svg>
-            時間分解シグナル
-            <small>合成データ</small>
-          </figcaption>
-          <div class="axis"><span>信号強度 (kcps)</span><span>時間 (s)</span></div>
-          <svg id="plot" viewBox="0 0 520 242" role="img" aria-label="29Si、43Ca、88Sr の合成信号。10 秒から立ち上がり、46 秒から減衰します。"></svg>
-          <div id="readout"></div>
-          <label class="sr-only" for="time">表示する時刻（0.2 秒刻み）</label>
-          <input type="range" id="time" min="0" max="60" step="0.2" value="28">
-          <noscript>波形と検証デモの表示には JavaScript を有効にしてください。</noscript>
-        </figure>
+        <img class="mascot" src="squat.svg" alt="大きなバーベルを肩に担ぎ、笑顔でスクワットする筋骨隆々のマスコット" width="800" height="670">
       </div>
+    </div>
+    <div class="tape" aria-hidden="true">
+      <svg><use href="#bolt"/></svg>
+      <span>S-QUAT PROJECT</span><svg><use href="#bolt"/></svg>
+      <span>LA-ICP-MS</span><svg><use href="#bolt"/></svg>
+      <span>GOLDEN FILE</span><svg><use href="#bolt"/></svg>
+      <span>DATA EXCHANGE</span><svg><use href="#bolt"/></svg>
+      <span>S-QUAT PROJECT</span><svg><use href="#bolt"/></svg>
     </div>
 
     <section class="wrap" id="approach">
-      <p class="label" lang="en">How it works</p>
-      <h2>アプリをつなぐ、2つの仕組み</h2>
+      <p class="label" lang="en">About S-Quat</p>
+      <h2>別々のソフトをつなぐ、ふたつの約束。</h2>
+      <p>つくるのは、ひとつの共通ソフトではありません。言語も、画面も、開発ペースも自由です。<br>同じ条件で同じ結果が出るかを確かめ、途中の結果をお互いのソフトで読めるようにします。</p>
       <div class="cards">
         <article>
           <svg class="illustration" viewBox="0 0 130 110" aria-hidden="true">
-            <rect x="9" y="11" width="70" height="82" rx="9" fill="#cef2eb" transform="rotate(-10 44 52)"/>
+            <rect x="9" y="11" width="70" height="82" rx="9" fill="#ffda32" transform="rotate(-10 44 52)"/>
             <rect x="32" y="10" width="70" height="87" rx="8" fill="white"/>
             <path d="M44 31h32M44 41h21M44 75h37M44 66l9-8 9 4 9-12 15 7"/>
-            <circle cx="98" cy="82" r="21" fill="currentColor"/>
+            <circle cx="98" cy="82" r="21" fill="#e33324"/>
             <path d="m89 82 6 6 12-13" stroke="white" stroke-width="4"/>
           </svg>
           <p class="tag" lang="en">01 &nbsp; Golden File</p>
           <h3>計算結果を照合する</h3>
-          <p>同じ測定データと解析条件で計算し、基準となる結果（Golden File）と比べます。処理の段階ごとに比べれば、どこで差が生じたかを追えます。</p>
+          <p>入力データ、解析条件、基準値（Golden File）、許容差をセットで共有します。違いがあれば、どの処理で差が出たかを一緒に追います。</p>
         </article>
         <article>
           <svg class="illustration" viewBox="0 0 130 110" aria-hidden="true">
-            <rect x="5" y="13" width="71" height="57" rx="7" fill="#dbe7ff"/>
+            <rect x="5" y="13" width="71" height="57" rx="7" fill="#ffda32"/>
             <path d="M5 28h71M14 21h1m6 0h1M16 56l10-14 8 9 11-12"/>
             <rect x="54" y="41" width="71" height="57" rx="7" fill="white"/>
             <path d="M54 56h71M63 49h1m6 0h1M68 69h43M68 78h43M68 87h43M80 69v18"/>
-            <path d="M88 15q20 0 20 15l-7-6m7 6 6-8M43 97q-21 0-21-15l-6 8m6-8 7 6" stroke-width="3"/>
+            <path d="M88 15q20 0 20 15l-7-6m7 6 6-8M43 97q-21 0-21-15l-6 8m6-8 7 6" stroke="#e33324" stroke-width="5"/>
           </svg>
           <p class="tag" lang="en">02 &nbsp; Data Exchange</p>
           <h3>途中の結果を引き継ぐ</h3>
@@ -92,22 +99,38 @@
     </section>
 
     <section id="demo">
-      <div class="wrap split">
-        <div>
-          <p class="label" lang="en">Verification demo</p>
-          <h2>自分の計算と比べてみる</h2>
-          <p>最初の共通例は、合成信号のブランク補正です。入力 CSV の同位体ごとに、<strong>信号区間の平均からブランク区間の平均を引きます。</strong></p>
-          <p>信号区間は 15 秒以上 45 秒未満、ブランク区間は 0 秒以上 10 秒未満。外れ値は除かず、丸めずに比較します。</p>
-          <div class="actions downloads">
-            <a id="raw" download="tra-001.csv"><svg aria-hidden="true"><use href="#download"/></svg>入力 CSV</a>
-            <a id="golden" download="tra-001-golden.csv"><svg aria-hidden="true"><use href="#download"/></svg>Golden File</a>
+      <div class="wrap">
+        <p class="label" lang="en">Golden File Check</p>
+        <h2>自分の計算と比べてみよう。</h2>
+        <noscript>波形の表示、CSV のダウンロードと照合には JavaScript を有効にしてください。</noscript>
+        <div class="cards">
+          <figure>
+            <figcaption>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 13h5l3-9 5 16 3-10 2 3h4"/></svg>
+              時間分解シグナル
+              <small>TRA-001 ／ 合成データ</small>
+            </figcaption>
+            <div class="axis"><span>信号強度 (kcps)</span><span>時間 (s)</span></div>
+            <svg id="plot" viewBox="0 0 520 242" role="img" aria-label="29Si、43Ca、88Sr の合成信号。10 秒から立ち上がり、46 秒から減衰します。"></svg>
+            <div id="readout"></div>
+            <label class="sr-only" for="time">表示する時刻（0.2 秒刻み）</label>
+            <input type="range" id="time" min="0" max="60" step="0.2" value="28">
+          </figure>
+          <div class="instructions">
+            <h3>TRA-001：ブランク補正</h3>
+            <p>まずは合成データでひとつの処理を試しましょう。入力 CSV の同位体ごとに、<strong>信号区間の平均からブランク区間の平均を引きます。</strong></p>
+            <p>信号区間は 15 秒以上 45 秒未満、ブランク区間は 0 秒以上 10 秒未満。外れ値は除かず、丸めずに比較します。</p>
+            <div class="actions downloads">
+              <a id="raw" download="tra-001.csv"><svg aria-hidden="true"><use href="#download"/></svg>入力 CSV</a>
+              <a id="golden" download="tra-001-golden.csv"><svg aria-hidden="true"><use href="#download"/></svg>Golden File</a>
+            </div>
+            <details>
+              <summary>中間 CSV の仕様案を見る</summary>
+              <p>UTF-8、カンマ区切り、引用符なし。先頭行は次のとおりです。</p>
+              <code>run_id,isotope,net_cps</code>
+              <p>測定 ID は TRA-001、同位体は 29Si・43Ca・88Sr を各 1 行、順不同で記録。補正後の強度は cps 単位の数値です。Golden File が読み込み例にもなります。</p>
+            </details>
           </div>
-          <details>
-            <summary>中間 CSV の仕様案を見る</summary>
-            <p>UTF-8、カンマ区切り、引用符なし。先頭行は次のとおりです。</p>
-            <code>run_id,isotope,net_cps</code>
-            <p>測定 ID は TRA-001、同位体は 29Si・43Ca・88Sr を各 1 行、順不同で記録。補正後の強度は cps 単位の数値です。Golden File が読み込み例にもなります。</p>
-          </details>
         </div>
         <div class="panel">
           <div class="panel-head"><b>TRA-001</b>ブランク補正後の信号強度</div>
@@ -127,16 +150,16 @@
     </section>
 
     <section class="wrap" id="join">
-      <p class="label" lang="en">Get involved</p>
-      <h2>ひとつの処理から、参加できます。</h2>
-      <p>解析アプリ全体を作る必要はありません。照合結果の報告、ファイル形式の提案、<br>解析現場で困っていることも歓迎します。まずは GitHub Issues でお知らせください。</p>
-      <a class="button" href="https://github.com/YoshiakiKON/la-icp-ms-commons/issues/new?title=%E5%8F%82%E5%8A%A0%E5%B8%8C%E6%9C%9B&amp;body=%E8%88%88%E5%91%B3%E3%81%AE%E3%81%82%E3%82%8B%E5%87%A6%E7%90%86%EF%BC%9A%0A%0A%E8%A9%A6%E3%81%97%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%EF%BC%9A%0A"><svg aria-hidden="true"><use href="#github"/></svg>GitHub で参加を表明する<svg class="out" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <p class="label" lang="en">Join S-Quat</p>
+      <h2>まずは、ひとつの処理から。</h2>
+      <p>手元のコードで計算してみる。別のソフトの出力を読んでみる。新しい検証例を提案する。<br>どれも立派な参加です。試したことや気づいたことを GitHub Issues にお寄せください。</p>
+      <a class="button" href="https://github.com/YoshiakiKON/S-Quat/issues/new?title=参加希望&amp;body=興味のある処理：%0A%0A試したいこと・試したこと：%0A"><svg aria-hidden="true"><use href="#github"/></svg>GitHub で参加する<svg class="out" aria-hidden="true"><use href="#arrow"/></svg></a>
       <p class="note">Issue は一般公開されます。未公開の測定データや個人情報は記載しないでください。</p>
     </section>
   </main>
   <footer>
     <div class="wrap bar">
-      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>LA-ICP-MS <span>Commons</span></a>
+      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>S-Quat Project</a>
       <a href="#top">ページ上部へ ↑</a>
     </div>
   </footer>

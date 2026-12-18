@@ -1,8 +1,14 @@
-# LA-ICP-MS Commons
+# S-Quat Project
 
-[プロジェクトサイト・検証デモ](https://yoshiakikon.github.io/la-icp-ms-commons/) · [参加・提案・照合結果の報告](https://github.com/YoshiakiKON/la-icp-ms-commons/issues)
+**S-Quat: Smart Quantification Tool for LA-ICP-MS**
 
-ひとつのアプリに統合するのではなく、各自が独立して LA-ICP-MS 解析ソフトウェアを開発するプロジェクトです。実装言語、画面、配布方法はそれぞれの開発者が選べます。ここで共有するのは、計算結果を比較するための**入力・条件・基準値**と、解析の途中で別のアプリに引き継ぐための**ファイル仕様**です。
+[プロジェクトサイト](https://yoshiakikon.github.io/S-Quat/) · [計算結果の照合](https://yoshiakikon.github.io/S-Quat/#demo) · [参加・提案・照合結果の報告](https://github.com/YoshiakiKON/S-Quat/issues)
+
+![S-Quat Project のマスコット](share.png)
+
+## 開発は、自由に。検証は、みんなで。
+
+S-Quat（スクワット）は、各自が独立して LA-ICP-MS 定量解析ソフトを開発する、ゆるやかな共同プロジェクトです。実装言語、画面、配布方法はそれぞれの開発者が選べます。ここで共有するのは、計算結果を比較するための**入力・条件・基準値・許容差**と、解析の途中で別のソフトに引き継ぐための**ファイル仕様**です。
 
 ## 最初の共通例：TRA-001（仕様案 1）
 
@@ -22,7 +28,7 @@ UTF-8、カンマ区切り、引用符なし、改行は LF または CRLF。ヘ
 
 ## 参加方法
 
-[Issues](https://github.com/YoshiakiKON/la-icp-ms-commons/issues) で、関心のある処理や試したいことを教えてください。報告にはケース ID、アプリ名とバージョン、照合した段階、差があった項目と数値を添えると再現しやすくなります。未公開の測定データや個人情報は投稿しないでください。
+[Issues](https://github.com/YoshiakiKON/S-Quat/issues) で、関心のある処理や試したいことを教えてください。報告にはケース ID、アプリ名とバージョン、照合した段階、差があった項目と数値を添えると再現しやすくなります。未公開の測定データや個人情報は投稿しないでください。
 
 別の補正や計算法も歓迎します。処理条件が異なる場合は既存の基準値を上書きせず、別のケースとして提案してください。
 

@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>プログラム一覧・Golden TRA データセット | S-Quat Project</title>
-  <meta name="description" content="公開前に運営が確認する S-Quat の申請手順。プログラムとファイルは招待制の非公開提出先で受け付け、掲載の承認後にのみ一覧へ公開します。">
+  <meta name="description" content="LA-ICP-MS 解析プログラムの一覧、Golden TRA の合成 CSV 50 件と、Excel やアプリの提出フォーム。運営の承認後に掲載します。">
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'; script-src 'self'; base-uri 'none'">
   <meta name="theme-color" content="#011b3b">
   <link rel="canonical" href="https://yoshiakikon.github.io/S-Quat/programs.html">
   <meta property="og:title" content="プログラム一覧・Golden TRA データセット | S-Quat Project">
@@ -13,7 +14,8 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://yoshiakikon.github.io/S-Quat/share.png?v=3">
   <link rel="icon" href="squat.svg?v=3" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
+  <script defer src="submission.js"></script>
 </head>
 <body>
   <header id="top">
@@ -23,7 +25,7 @@
         <a href="index.html">トップ</a>
         <a href="#golden">Golden TRA</a>
         <a href="index.html#demo">計算結果の照合</a>
-        <a class="repo" href="#submit">掲載方法 ↓</a>
+        <a class="repo" href="#submit">提出フォーム ↓</a>
       </nav>
     </div>
   </header>
@@ -92,27 +94,62 @@
     <section id="submit">
       <div class="wrap">
         <p class="label" lang="en">Contribute</p>
-        <h2>自分のプログラムを掲載する</h2>
-        <p>Excel で作った解析シートも、ひとつの処理だけのツールも歓迎します。次のいずれかを用意してください。</p>
-        <ul>
-          <li><strong>Excel</strong>：ブック（.xlsx / .xlsm）と README を ZIP にまとめます。Excel の対応バージョンとマクロの有無を明記してください。</li>
-          <li><strong>Windows</strong>：実行ファイル（.exe）と README、動作に必要なファイルを ZIP にまとめます。</li>
-          <li><strong>Git</strong>：使い方を README に書き、公開リポジトリの URL をお知らせください。</li>
-        </ul>
-        <a class="text-link" href="program-readme.txt" download="README.txt">README のひな形をダウンロード（TXT）↓</a>
-        <div class="panel">
-          <h3>非公開で提出し、公開前に確認</h3>
-          <ol class="submission-steps">
-            <li>GitHub にログインし、下のフォームでユーザー名と公開表示名だけを知らせて、非公開提出先へのアクセスを申請します。このアクセス申請 Issue 自体は公開されます。プログラムの詳細やファイルは書かないでください。</li>
-            <li>運営が確認して GitHub の招待を送ります。招待を承諾すると、非公開リポジトリの申請フォームにプログラム名、バージョン、README、Excel・EXE の ZIP、または Git リンクを提出できます。</li>
-            <li>申請内容は非公開リポジトリの招待メンバーだけが閲覧できます。運営が内容を確認し、あなたの公開許可を確認した後にだけ、公開サイトへ掲載します。招待の承認は公開の承認ではありません。</li>
-          </ol>
-          <p class="note"><strong>非公開リポジトリ内の申請・添付は、運営者と招待済みメンバーが閲覧できます。</strong>同じ提出先を使う他の参加者にも見られたくない情報は提出しないでください。提出時にファイルが不特定の人へ公開されることはありません。非公開リポジトリでは必須欄が送信時に強制されないため、すべての項目を記入してください。</p>
-          <div class="actions">
-            <a class="button" href="https://github.com/YoshiakiKON/S-Quat/issues/new?template=submission-access.yml">非公開提出先への参加申請 ↗</a>
-            <a class="text-link" href="https://github.com/YoshiakiKON/S-Quat/issues">一般公開の相談・質問 ↗</a>
+        <h2>プログラム提出フォーム</h2>
+        <p>ここで入力した内容とファイルを、ブラウザ内で提出用 ZIP にまとめます。<br>最後に GitHub の非公開窓口で ZIP を添付して送信します。入力のやり直しは不要です。</p>
+        <details>
+          <summary>初めての方：提出には GitHub の招待が必要です</summary>
+          <p>GitHub にログインし、招待申請の確認欄にチェックして送信します。運営から届いた招待を承諾してください。<strong>招待申請とユーザー名は一般公開です。連絡先やプログラム情報、ファイルは載せないでください。</strong></p>
+          <a class="text-link" href="https://github.com/YoshiakiKON/S-Quat/issues/new?template=submission-access.yml" target="_blank" rel="noreferrer">招待を申請する（公開）↗</a>
+        </details>
+        <noscript>提出用 ZIP を作るには JavaScript を有効にしてください。</noscript>
+        <form class="panel" id="submission" autocomplete="off">
+          <fieldset disabled>
+            <legend>01　提出内容</legend>
+            <div class="fields">
+              <label>プログラム名 <span>必須</span>
+                <input id="program-name" required maxlength="120" placeholder="例：TRA Analyzer">
+              </label>
+              <label>作者 <span>必須</span>
+                <input id="author" required maxlength="100" placeholder="掲載する名前・チーム名">
+              </label>
+              <label>連絡先 <span>必須</span>
+                <input id="contact" required maxlength="254" autocapitalize="none" spellcheck="false" placeholder="メール または @ユーザー名" aria-describedby="privacy">
+              </label>
+            </div>
+            <p class="note" id="privacy">連絡先は一覧に掲載しません。ただし、提出用 ZIP は運営と招待済みメンバー全員が閲覧できます。メールを共有したくない方は GitHub の @ユーザー名をお使いください。</p>
+            <p id="source-rule"><strong>プログラム本体・GitHub URL のどちらか一方、または両方</strong>を指定してください。</p>
+            <div class="fields">
+              <label>プログラム本体
+                <input id="package" type="file" accept=".exe,.xlsx,.xlsm,.xls,.xlsb,.zip" aria-describedby="source-rule file-hint">
+                <small id="file-hint">Excel、EXE、ZIP。複数のファイルは ZIP で。</small>
+              </label>
+              <label>GitHub URL
+                <input id="repository" type="url" maxlength="512" spellcheck="false" placeholder="https://github.com/owner/repo" aria-describedby="source-rule">
+                <small>リポジトリの URL を指定。新たに公開する必要はありません。</small>
+              </label>
+              <label>README・説明書 <span class="optional">任意</span>
+                <input id="readme" type="file" accept=".txt,.md,.pdf,.docx">
+                <small>TXT、Markdown、PDF、Word（.docx）</small>
+              </label>
+            </div>
+            <a class="text-link" href="program-readme.txt" download="README.txt">README のひな形 ↓</a>
+            <div class="actions">
+              <button class="button" type="submit">提出用 ZIP を保存 ↓</button>
+              <button class="button secondary" type="reset">入力をクリア</button>
+            </div>
+          </fieldset>
+          <p class="note">完成した ZIP は 25 MB まで。保存しただけでは送信されません。</p>
+          <p id="form-error" role="alert"></p>
+          <div id="handoff" tabindex="-1" hidden>
+            <h3>02　非公開の窓口へ送信</h3>
+            <p><strong>まだ送信されていません。</strong> 保存した <a class="text-link" id="archive-name" download></a> を次の画面に添付し、「Create issue」を押してください。URL のみで申請する場合も同じ手順です。</p>
+            <a class="button" href="https://github.com/YoshiakiKON/S-Quat-submissions/issues/new?template=program.yml" target="_blank" rel="noreferrer">非公開の提出先を開く ↗</a>
           </div>
-        </div>
+        </form>
+        <p class="note">
+          <strong>提出者の同意と運営の承認がそろうまで一般公開しません。</strong>
+          確認後、承認した紹介文と配布物だけを手動で掲載します。提出用 ZIP には連絡先が入るため、公開・再配布しないでください。
+        </p>
       </div>
     </section>
   </main>
